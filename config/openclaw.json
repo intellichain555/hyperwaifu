@@ -1,0 +1,53 @@
+{
+  // Gateway settings
+  "gateway": {
+    "port": 18789,
+    "auth": {
+      "token": "CHANGE_ME_TO_A_STRONG_RANDOM_TOKEN"
+    }
+  },
+
+  // Agent configuration
+  "agents": {
+    "defaults": {
+      "model": "anthropic/claude-sonnet-4-5"
+    },
+    "list": [
+      {
+        "id": "hyperwaifu",
+        "default": true,
+        "name": "HyperWaifu",
+        "workspace": "~/.openclaw/workspace"
+      }
+    ]
+  },
+
+  // Telegram channel
+  "channels": {
+    "telegram": {
+      "enabled": true,
+      "accounts": {
+        "default": {
+          "botToken": "PASTE_YOUR_BOTFATHER_TOKEN_HERE",
+          "dmPolicy": "open",
+          "groups": {
+            "*": {
+              "requireMention": true,
+              "groupPolicy": "open"
+            }
+          }
+        }
+      }
+    }
+  },
+
+  // Heartbeat for alert polling (every 5 minutes)
+  "heartbeat": {
+    "interval": 5
+  },
+
+  // Route all Telegram traffic to HyperWaifu agent
+  "bindings": [
+    { "agentId": "hyperwaifu", "match": { "channel": "telegram" } }
+  ]
+}
