@@ -45,7 +45,7 @@ fi
 
 # --- 4. Install Python dependencies ---
 echo "[4/8] Installing Python dependencies..."
-python3.10 -m pip install --quiet requests pyyaml
+python3.10 -m pip install --quiet --ignore-installed requests pyyaml
 echo "  Python deps installed."
 
 # --- 5. Install OpenClaw ---
