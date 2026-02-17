@@ -7,11 +7,23 @@
     }
   },
 
+  // Model providers with custom base URL
+  "models": {
+    "providers": {
+      "anthropic": {
+        "baseUrl": "https://go.trybons.ai"
+      }
+    }
+  },
+
   // Agent configuration
   "agents": {
     "defaults": {
       "model": "anthropic/claude-sonnet-4-5",
-      "apiBaseUrl": "https://go.trybons.ai"
+      "heartbeat": {
+        "every": "5m",
+        "target": "telegram"
+      }
     },
     "list": [
       {
@@ -31,6 +43,7 @@
         "default": {
           "botToken": "PASTE_YOUR_BOTFATHER_TOKEN_HERE",
           "dmPolicy": "open",
+          "allowFrom": ["*"],
           "groups": {
             "*": {
               "requireMention": true,
@@ -40,11 +53,6 @@
         }
       }
     }
-  },
-
-  // Heartbeat for alert polling (every 5 minutes)
-  "heartbeat": {
-    "interval": 5
   },
 
   // Route all Telegram traffic to HyperWaifu agent
